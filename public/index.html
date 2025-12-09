@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TimeTrack AI — Log Activities</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase compat SDKs (easy to use; match app.js) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TimeTrack AI</div>
+    <div class="spacer"></div>
+    <div id="userEmail" class="muted"></div>
+    <button id="logoutBtn" class="btn small hidden">Logout</button>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section id="authCard" class="card auth-card">
+      <h1>Sign in</h1>
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPassword" type="password" placeholder="Password" />
+      <div class="row">
+        <button id="loginBtn" class="btn">Sign in</button>
+        <button id="signupBtn" class="btn outline">Sign up</button>
+      </div>
+      <div class="divider">or</div>
+      <button id="googleBtn" class="btn google">Continue with Google</button>
+      <p class="muted small">Only logged-in users can add or view activities.</p>
+    </section>
+
+    <!-- APP -->
+    <section id="appCard" class="card left-pane hidden">
+      <label for="datePicker">Pick date</label>
+      <input id="datePicker" type="date" />
+
+      <div class="summary">
+        <div>Total: <strong id="totalMin">0</strong> min</div>
+        <div>Remaining: <strong id="remainingMin">1440</strong> min</div>
+      </div>
+
+      <form id="activityForm" class="form">
+        <input id="activityName" placeholder="Activity title (e.g., Sleep)" required />
+        <select id="activityCategory">
+          <option>Work</option>
+          <option>Study</option>
+          <option>Sleep</option>
+          <option>Entertainment</option>
+          <option>Exercise</option>
+          <option>Other</option>
+        </select>
+        <input id="activityMinutes" placeholder="Duration (minutes)" type="number" min="1" required />
+        <div class="row">
+          <button id="addBtn" class="btn">Add activity</button>
+        </div>
+      </form>
+
+      <div id="activitiesList" class="activities-list"></div>
+
+      <div class="row">
+        <button id="analyseBtn" class="btn primary" disabled>Analyse</button>
+      </div>
+    </section>
+
+    <!-- RIGHT pane: small instructions -->
+    <aside class="card right-pane">
+      <h3>How it works</h3>
+      <ol>
+        <li>Sign in (Email or Google).</li>
+        <li>Pick a date. Add activities (minutes each).</li>
+        <li>When you have data, click Analyse to open the dashboard.</li>
+      </ol>
+      <div id="noDataHint" class="muted small">If there's no activity for a date you will see the "No data" screen in the dashboard.</div>
+    </aside>
+  </main>
+  <!-- Auth Form -->
+<div id="auth-section">
+  <h2>Sign in</h2>
+
+  <input id="email" type="email" placeholder="Email" />
+  <input id="password" type="password" placeholder="Password" />
+
+  <button id="signin-btn">Sign in</button>
+  <button id="signup-btn">Sign up</button>
+
+  <p>or</p>
+
+  <button id="google-btn">Continue with Google</button>
+
+  <p>Only logged-in users can add or view activities.</p>
+</div>
+
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
